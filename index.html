@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hestia</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+  <style>
+    :root {
+      --brand: #ff6600;
+    }
+
+    .reveal .slides section {
+      text-align: left;
+      padding: 0 2rem;
+    }
+
+    .reveal h1 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: #111;
+      text-transform: none;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.2rem;
+    }
+
+    .reveal h1.brand {
+      color: var(--brand);
+      font-size: clamp(4rem, 10vw, 8rem);
+    }
+
+    .reveal p {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 0;
+    }
+
+    .reveal .progress {
+      color: var(--brand);
+    }
+
+    .reveal .controls {
+      color: var(--brand);
+    }
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides" id="slides"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script>
+    const slideFiles = [
+      'slides/01-title.html',
+      'slides/02-problem.html',
+      'slides/03-solution.html',
+      'slides/04-how-it-works.html',
+      'slides/05-traction.html',
+      'slides/06-ask.html',
+    ];
+
+    Promise.all(slideFiles.map(f => fetch(f).then(r => r.text())))
+      .then(htmlFragments => {
+        const container = document.getElementById('slides');
+        htmlFragments.forEach(html => {
+          container.insertAdjacentHTML('beforeend', html);
+        });
+        Reveal.initialize({
+          hash: true,
+          transition: 'fade',
+          transitionSpeed: 'fast',
+          controls: true,
+          progress: true,
+          center: true,
+          width: 1280,
+          height: 720,
+        });
+      });
+  </script>
+</body>
+</html>
